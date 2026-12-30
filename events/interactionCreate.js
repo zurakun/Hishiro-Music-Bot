@@ -6,6 +6,9 @@ module.exports = {
     if (interaction.isButton() && interaction.customId.startsWith('music:')) {
       return require('../lib/buttons')(interaction).catch(console.error);
     }
+    if (interaction.isMessageComponent() && interaction.customId.startsWith('search:')) {
+      return require('../lib/search').choose(interaction).catch(console.error);
+    }
     if (!interaction.isChatInputCommand()) return;
 
     const command = client.commands.get(interaction.commandName);
